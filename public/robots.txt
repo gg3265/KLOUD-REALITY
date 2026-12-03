@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://kloudrealty.in/sitemap.xml
+Sitemap: https://www.kloudrealty.in/sitemap.xml

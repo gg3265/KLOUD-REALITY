@@ -1,6 +1,6 @@
 import { Property } from '../types';
 
-export const CANONICAL_DOMAIN = 'https://kloudrealty.in';
+export const CANONICAL_DOMAIN = 'https://www.kloudrealty.in';
 export const FIRM_MAHARERA_ID = 'A031172501659';
 export const DEFAULT_OG_IMAGE = `${CANONICAL_DOMAIN}/images/hero_architecture_1785684802035.jpg`;
 
