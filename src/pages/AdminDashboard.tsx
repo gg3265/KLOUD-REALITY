@@ -230,7 +230,7 @@ export const AdminDashboard: React.FC = () => {
           </form>
 
           <div className="text-center pt-2">
-            <a href="#/" className="text-xs text-warmGray hover:text-white underline">
+            <a href="/" className="text-xs text-warmGray hover:text-white underline">
               Return to Public Website
             </a>
           </div>
@@ -530,7 +530,7 @@ export const AdminDashboard: React.FC = () => {
                     </button>
 
                     <a
-                      href={`#/property/${p.id}`}
+                      href={`/property/${p.slug || p.id}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-xs text-gold-400 hover:underline inline-flex items-center gap-1"

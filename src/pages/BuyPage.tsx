@@ -134,6 +134,7 @@ export const BuyPage: React.FC<BuyPageProps> = ({ onOpenConsultation }) => {
         </div>
 
         {/* Results Grid */}
+        <h2 className="sr-only">Residential Properties for Sale in Mumbai</h2>
         {filtered.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filtered.map((p) => (

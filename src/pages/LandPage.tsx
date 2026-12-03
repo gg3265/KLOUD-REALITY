@@ -150,11 +150,18 @@ export const LandPage: React.FC<LandPageProps> = ({ onOpenConsultation }) => {
       <section className="relative min-h-[85vh] sm:min-h-[88vh] flex items-center justify-center pt-28 pb-20 overflow-hidden">
         {/* Background Wide-Format Aerial Image */}
         <div className="absolute inset-0 z-0">
-          <img
-            src="/images/land/land-hero-corridor.jpg"
-            alt="Maharashtra emerging growth corridor aerial landscape"
-            className="w-full h-full object-cover object-center transform scale-105 transition-transform duration-1000 ease-out"
-          />
+          <picture>
+            <source srcSet="/images/land/land-hero-corridor.webp" type="image/webp" />
+            <img
+              src="/images/land/land-hero-corridor.jpg"
+              alt="Maharashtra emerging growth corridor aerial landscape near Mumbai"
+              width={1376}
+              height={768}
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-cover object-center transform scale-105 transition-transform duration-1000 ease-out"
+            />
+          </picture>
           {/* Subtle Dark Overlays for Maximum Contrast & Luxury Depth */}
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900 via-charcoal-950/80 to-charcoal-950/70" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-charcoal-950/60 to-charcoal-950/95" />
@@ -230,7 +237,11 @@ export const LandPage: React.FC<LandPageProps> = ({ onOpenConsultation }) => {
                   <div className="relative aspect-[16/10] overflow-hidden bg-charcoal-850">
                     <img 
                       src={opp.image} 
-                      alt={opp.displayName}
+                      alt={`${opp.displayName} — Land opportunity in ${opp.district}, Maharashtra`}
+                      width={1376}
+                      height={768}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900 via-transparent to-black/40" />

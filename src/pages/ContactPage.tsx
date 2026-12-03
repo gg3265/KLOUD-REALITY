@@ -75,9 +75,9 @@ export const ContactPage: React.FC = () => {
             <div className="bg-charcoal-850 p-6 sm:p-8 rounded-sm border border-gold-500/30 space-y-6 shadow-luxury">
               
               <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-                <img src="/images/logo_badge.png" alt="KLOUD REALTY" className="h-10 w-auto" />
+                <img src="/images/logo_badge.png" alt="KLOUD REALTY Logo — Mazgaon Mumbai" width={71} height={40} decoding="async" className="h-10 w-auto" />
                 <div>
-                  <h3 className="font-serif text-xl font-bold text-white">KLOUD REALTY</h3>
+                  <h2 className="font-serif text-xl font-bold text-white">KLOUD REALTY</h2>
                   <p className="text-xs text-gold-400 font-mono">Abhishek Gupta</p>
                 </div>
               </div>
@@ -186,9 +186,9 @@ export const ContactPage: React.FC = () => {
                     <span className="text-xs font-semibold uppercase tracking-widest text-gold-400 block mb-1">
                       GET IN TOUCH
                     </span>
-                    <h3 className="font-serif text-2xl font-bold text-white">
+                    <h2 className="font-serif text-2xl font-bold text-white">
                       Send a Message
-                    </h3>
+                    </h2>
                     <p className="text-xs text-warmGray mt-1">
                       Our team responds promptly with verified information.
                     </p>
@@ -314,9 +314,9 @@ export const ContactPage: React.FC = () => {
               <span className="text-xs uppercase tracking-widest text-gold-400 font-semibold block">
                 OFFICE LOCATION & DIRECTIONS
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-light text-white tracking-wide">
+              <h2 className="font-serif text-2xl sm:text-3xl font-light text-white tracking-wide">
                 KLOUD REALTY
-              </h3>
+              </h2>
               <p className="text-sm text-softWhite/90 flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-gold-400 shrink-0" />
                 <span>Mumbai, Maharashtra, India</span>

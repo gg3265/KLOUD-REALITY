@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
           <div className="space-y-5">
             <div className="flex items-center gap-3">
               <div className="p-1 rounded bg-charcoal-850 border border-gold-500/30">
-                <img src="/images/logo_badge.png" alt="KLOUD REALTY" className="h-10 w-auto" />
+                <img src="/images/logo_badge.png" alt="KLOUD REALTY — Real Estate Consultant in Mumbai" width={71} height={40} loading="lazy" decoding="async" className="h-10 w-auto" />
               </div>
               <div>
                 <h3 className="font-serif text-lg font-bold text-white tracking-wider">
@@ -58,37 +58,37 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-3 text-xs">
               <li>
-                <a href="#/buy" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
+                <a href="/buy" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
                   <span>All Residential For Sale</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-gold-400" />
                 </a>
               </li>
               <li>
-                <a href="#/primary-market" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
+                <a href="/primary-market" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
                   <span>Primary Market / New Projects</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-gold-400" />
                 </a>
               </li>
               <li>
-                <a href="#/resale" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
+                <a href="/resale" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
                   <span>Resale Apartments & Penthouses</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-gold-400" />
                 </a>
               </li>
               <li>
-                <a href="#/rent" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
+                <a href="/rent" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
                   <span>Curated High-End Rentals</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-gold-400" />
                 </a>
               </li>
               <li>
-                <a href="#/second-homes" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
+                <a href="/second-homes" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
                   <span>Second Homes & Retreats</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-gold-400" />
                 </a>
               </li>
               <li>
-                <a href="#/land" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
+                <a href="/land" className="hover:text-gold-400 transition-colors flex items-center justify-between group">
                   <span>Land & Residential Plots</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-gold-400" />
                 </a>
@@ -104,31 +104,31 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-3 text-xs">
               <li>
-                <a href="#/primary-market" className="hover:text-gold-400 transition-colors block">
+                <a href="/primary-market" className="hover:text-gold-400 transition-colors block">
                   <span className="font-medium text-white/90">Primary Market</span>
                   <p className="text-[11px] text-warmGray/70 mt-0.5">Project comparison, site visits & booking</p>
                 </a>
               </li>
               <li>
-                <a href="#/resale" className="hover:text-gold-400 transition-colors block">
+                <a href="/resale" className="hover:text-gold-400 transition-colors block">
                   <span className="font-medium text-white/90">Secondary Market</span>
                   <p className="text-[11px] text-warmGray/70 mt-0.5">Resale acquisition & buyer/seller advisory</p>
                 </a>
               </li>
               <li>
-                <a href="#/second-homes" className="hover:text-gold-400 transition-colors block">
+                <a href="/second-homes" className="hover:text-gold-400 transition-colors block">
                   <span className="font-medium text-white/90">Second Homes & Land</span>
                   <p className="text-[11px] text-warmGray/70 mt-0.5">Private retreats, villas & clear-title plots</p>
                 </a>
               </li>
               <li>
-                <a href="#/redevelopment" className="hover:text-gold-400 transition-colors block">
+                <a href="/redevelopment" className="hover:text-gold-400 transition-colors block">
                   <span className="font-medium text-white/90">Redevelopment Consulting</span>
                   <p className="text-[11px] text-warmGray/70 mt-0.5">Housing society advisory & partner alignment</p>
                 </a>
               </li>
               <li>
-                <a href="#/finance-home-loan" className="hover:text-gold-400 transition-colors block">
+                <a href="/finance-home-loan" className="hover:text-gold-400 transition-colors block">
                   <span className="font-medium text-white/90">Finance &amp; Home Loan</span>
                   <p className="text-[11px] text-warmGray/70 mt-0.5">Eligibility guidance, bank liaison &amp; mortgages</p>
                 </a>
@@ -190,12 +190,12 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
-            <a href="#/about" className="hover:text-gold-400 transition-colors">About Us</a>
-            <a href="#/contact" className="hover:text-gold-400 transition-colors">Contact</a>
-            <a href="#/privacy" className="hover:text-gold-400 transition-colors">Privacy Policy</a>
-            <a href="#/terms" className="hover:text-gold-400 transition-colors">Terms of Service</a>
-            <a href="#/disclaimer" className="hover:text-gold-400 transition-colors">Disclaimer</a>
-            <a href="#/admin" className="hover:text-gold-400 transition-colors flex items-center gap-1 text-gold-400/80">
+            <a href="/about" className="hover:text-gold-400 transition-colors">About Us</a>
+            <a href="/contact" className="hover:text-gold-400 transition-colors">Contact</a>
+            <a href="/privacy" className="hover:text-gold-400 transition-colors">Privacy Policy</a>
+            <a href="/terms" className="hover:text-gold-400 transition-colors">Terms of Service</a>
+            <a href="/disclaimer" className="hover:text-gold-400 transition-colors">Disclaimer</a>
+            <a href="/admin" rel="nofollow" className="hover:text-gold-400 transition-colors flex items-center gap-1 text-gold-400/80">
               <Lock className="w-3 h-3" />
               <span>Admin Portal</span>
             </a>

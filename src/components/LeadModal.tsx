@@ -235,7 +235,11 @@ export const LeadModal: React.FC<LeadModalProps> = ({
             <div className="hidden md:flex md:col-span-5 relative bg-charcoal-950 flex-col justify-between p-8 text-white overflow-hidden">
               <img 
                 src="/images/hero_architecture_1785684802035.jpg" 
-                alt="Luxury Mumbai Architecture" 
+                alt="Luxury Mumbai residential architecture — KLOUD REALTY advisory"
+                width={1376}
+                height={768}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover object-center opacity-45 scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/60 to-charcoal-950/30" />
@@ -244,7 +248,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
               <div className="relative z-10">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="p-1 rounded bg-charcoal-900/80 border border-gold-500/30">
-                    <img src="/images/logo_badge.png" alt="KLOUD REALTY" className="h-7 w-auto" />
+                    <img src="/images/logo_badge.png" alt="KLOUD REALTY Logo" width={50} height={28} loading="lazy" decoding="async" className="h-7 w-auto" />
                   </div>
                   <span className="font-serif tracking-widest font-semibold text-sm">KLOUD REALTY</span>
                 </div>
@@ -460,7 +464,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                       <Download className="w-2.5 h-2.5 text-gold-600" />
                     </a>
                     <span className="text-charcoal-400">•</span>
-                    <a href="#/privacy" onClick={onClose} className="text-charcoal-600 hover:text-gold-700 hover:underline">
+                    <a href="/privacy" onClick={onClose} className="text-charcoal-600 hover:text-gold-700 hover:underline">
                       Privacy Policy
                     </a>
                     <span className="text-charcoal-400">•</span>

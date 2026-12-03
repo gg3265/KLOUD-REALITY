@@ -39,9 +39,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
     locality: string;
     budget: string;
   }) => {
-    if (params.intent === 'rent') window.location.hash = '#/rent';
-    else if (params.intent === 'land') window.location.hash = '#/land';
-    else window.location.hash = '#/buy';
+    if (params.intent === 'rent') onNavigate('/rent');
+    else if (params.intent === 'land') onNavigate('/land');
+    else onNavigate('/buy');
   };
 
   const handleCardEnquiry = (property: Property) => {
@@ -65,11 +65,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
       <section className="relative min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] xl:min-h-[720px] flex flex-col justify-center pt-28 sm:pt-32 pb-14 sm:pb-16 px-4 sm:px-6 lg:px-8 xl:px-12 overflow-hidden w-full max-w-full">
         {/* Full-width High-Resolution Architectural Photography with Left-to-Right Contrast Gradient */}
         <div className="absolute inset-0 bg-charcoal-950">
-          <img 
-            src="/images/hero_architecture_1785684802035.jpg" 
-            alt="Luxury Mumbai Architecture" 
-            className="w-full h-full object-cover object-center opacity-45 scale-100"
-          />
+          <picture>
+            <source srcSet="/images/hero_architecture_1785684802035.webp" type="image/webp" />
+            <img 
+              src="/images/hero_architecture_1785684802035.jpg" 
+              alt="Luxury residential towers in Mumbai skyline — KLOUD REALTY" 
+              width={1376}
+              height={768}
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-cover object-center opacity-45 scale-100"
+            />
+          </picture>
           {/* Subtle gradient: darkens left side where text sits, reveals architectural tower on right */}
           <div className="absolute inset-0 bg-gradient-to-r from-charcoal-950/95 via-charcoal-950/80 to-charcoal-900/40" />
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900 via-transparent to-charcoal-950/70" />
@@ -92,13 +99,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
 
           {/* Readable Description (Max ~740px, font size, 1.65 line height) */}
           <p className="text-sm sm:text-base lg:text-[18px] text-warmGray-100/90 max-w-[740px] leading-[1.65] mb-8 font-light font-sans">
-            From new residential developments and resale homes to private retreats and redevelopment advisory, KLOUD REALTY helps you navigate real estate with clarity and confidence.
+            From new residential developments and resale homes to private retreats and redevelopment advisory, KLOUD REALTY — your trusted real estate consultant in Mumbai — guides you with clarity and confidence.
           </p>
 
           {/* CTA Buttons in a single aligned row on desktop (Consistent 52-54px height, balanced visual weight) */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 mb-8 sm:mb-10">
             <a
-              href="#/buy"
+              href="/buy"
               className="px-6 sm:px-8 h-[50px] sm:h-[54px] rounded-sm text-xs uppercase tracking-widest font-semibold bg-gold-500 text-charcoal-950 hover:bg-gold-400 transition-all duration-300 shadow-gold-glow flex items-center justify-center gap-2.5 group whitespace-nowrap"
             >
               <span>Explore Properties</span>
@@ -188,7 +195,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
           {/* Vertical 1 */}
           <div className="group bg-charcoal-850 rounded-sm border border-white/10 hover:border-gold-500/50 shadow-subtle hover:shadow-luxury transition-all duration-300 overflow-hidden flex flex-col justify-between">
             <div className="relative aspect-[16/9] overflow-hidden">
-              <img src="/images/project_exterior_1785684820308.jpg" alt="New Residential Developments" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <picture>
+                <source srcSet="/images/project_exterior_1785684820308.webp" type="image/webp" />
+                <img src="/images/project_exterior_1785684820308.jpg" alt="New residential projects and luxury apartments in Mumbai — KLOUD REALTY" width={1376} height={768} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal-850 via-charcoal-850/40 to-transparent" />
               <div className="absolute top-4 left-4 p-2.5 rounded bg-charcoal-900/90 border border-gold-500/30 text-gold-400 backdrop-blur-md">
                 <Building2 className="w-5 h-5 text-gold-400" />
@@ -209,7 +219,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
                 </ul>
               </div>
               <div>
-                <a href="#/primary-market" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-gold-400 hover:text-gold-300 transition-colors group/link">
+                <a href="/primary-market" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-gold-400 hover:text-gold-300 transition-colors group/link">
                   <span>Explore New Projects</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-1" />
                 </a>
@@ -220,7 +230,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
           {/* Vertical 2 */}
           <div className="group bg-charcoal-850 rounded-sm border border-white/10 hover:border-gold-500/50 shadow-subtle hover:shadow-luxury transition-all duration-300 overflow-hidden flex flex-col justify-between">
             <div className="relative aspect-[16/9] overflow-hidden">
-              <img src="/images/project_interior_1785684832928.jpg" alt="Resale & Rentals" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <picture>
+                <source srcSet="/images/project_interior_1785684832928.webp" type="image/webp" />
+                <img src="/images/project_interior_1785684832928.jpg" alt="Resale apartments, luxury penthouses and flats for rent in Mumbai" width={1376} height={768} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal-850 via-charcoal-850/40 to-transparent" />
               <div className="absolute top-4 left-4 p-2.5 rounded bg-charcoal-900/90 border border-gold-500/30 text-gold-400 backdrop-blur-md">
                 <Home className="w-5 h-5 text-gold-400" />
@@ -241,11 +254,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
                 </ul>
               </div>
               <div className="flex items-center gap-6">
-                <a href="#/resale" className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-gold-400 hover:text-gold-300 transition-colors">
+                <a href="/resale" className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-gold-400 hover:text-gold-300 transition-colors">
                   <span>Explore Resale</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
-                <a href="#/rent" className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-warmGray hover:text-white transition-colors">
+                <a href="/rent" className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-warmGray hover:text-white transition-colors">
                   <span>Find a Rental</span>
                 </a>
               </div>
@@ -255,7 +268,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
           {/* Vertical 3 */}
           <div className="group bg-charcoal-850 rounded-sm border border-white/10 hover:border-gold-500/50 shadow-subtle hover:shadow-luxury transition-all duration-300 overflow-hidden flex flex-col justify-between">
             <div className="relative aspect-[16/9] overflow-hidden">
-              <img src="/images/project_clubhouse_1785684842599.jpg" alt="Second Homes & Land" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <picture>
+                <source srcSet="/images/project_clubhouse_1785684842599.webp" type="image/webp" />
+                <img src="/images/project_clubhouse_1785684842599.jpg" alt="Second homes in Alibaug, Karjat and land opportunities near Mumbai" width={1376} height={768} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal-850 via-charcoal-850/40 to-transparent" />
               <div className="absolute top-4 left-4 p-2.5 rounded bg-charcoal-900/90 border border-gold-500/30 text-gold-400 backdrop-blur-md">
                 <Trees className="w-5 h-5 text-gold-400" />
@@ -276,7 +292,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
                 </ul>
               </div>
               <div>
-                <a href="#/second-homes" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-gold-400 hover:text-gold-300 transition-colors">
+                <a href="/second-homes" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-gold-400 hover:text-gold-300 transition-colors">
                   <span>Explore Second Homes</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
@@ -287,7 +303,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
           {/* Vertical 4 */}
           <div className="group bg-charcoal-850 rounded-sm border border-white/10 hover:border-gold-500/50 shadow-subtle hover:shadow-luxury transition-all duration-300 overflow-hidden flex flex-col justify-between">
             <div className="relative aspect-[16/9] overflow-hidden">
-              <img src="/images/hero_architecture_1785684802035.jpg" alt="Redevelopment Consulting" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <picture>
+                <source srcSet="/images/hero_architecture_1785684802035.webp" type="image/webp" />
+                <img src="/images/hero_architecture_1785684802035.jpg" alt="Housing society redevelopment consultancy in Mumbai" width={1376} height={768} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal-850 via-charcoal-850/40 to-transparent" />
               <div className="absolute top-4 left-4 p-2.5 rounded bg-charcoal-900/90 border border-gold-500/30 text-gold-400 backdrop-blur-md">
                 <RefreshCw className="w-5 h-5 text-gold-400" />
@@ -308,7 +327,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
                 </ul>
               </div>
               <div>
-                <a href="#/redevelopment" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-gold-400 hover:text-gold-300 transition-colors">
+                <a href="/redevelopment" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-gold-400 hover:text-gold-300 transition-colors">
                   <span>Discuss a Redevelopment Project</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
@@ -330,19 +349,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
                 SOUTH MUMBAI'S DISTINGUISHED RESIDENCES
               </h2>
               <p className="mt-3 text-sm sm:text-base text-warmGray max-w-2xl leading-relaxed font-sans">
-                Explore a curated collection of premium residential developments across Mumbai's most sought-after neighbourhoods.
+                Explore a curated collection of premium residential developments across Worli, Byculla, Sewri, Lalbaug, Prabhadevi, and South Mumbai.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href="#/primary-market"
+                href="/primary-market"
                 className="px-4 py-2.5 rounded text-xs uppercase tracking-wider font-semibold border border-gold-500/40 text-gold-400 hover:bg-gold-500/10 hover:border-gold-400 transition-colors"
               >
                 View All Projects
               </a>
               <a
-                href="#/buy"
+                href="/buy"
                 className="px-4 py-2.5 rounded text-xs uppercase tracking-wider font-semibold border border-white/20 text-softWhite hover:border-white/40 transition-colors"
               >
                 Explore Primary Market
@@ -470,7 +489,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
           )}
 
           <div className="text-center mt-14">
-            <a href="#/buy" className="inline-flex items-center gap-2 px-8 py-3.5 rounded border border-gold-500/30 text-xs uppercase tracking-widest font-semibold text-white hover:border-gold-500 hover:text-gold-400 hover:bg-gold-500/5 transition-all shadow-subtle">
+            <a href="/buy" className="inline-flex items-center gap-2 px-8 py-3.5 rounded border border-gold-500/30 text-xs uppercase tracking-widest font-semibold text-white hover:border-gold-500 hover:text-gold-400 hover:bg-gold-500/5 transition-all shadow-subtle">
               <span>Explore Complete Inventory</span>
               <ArrowRight className="w-4 h-4 text-gold-400" />
             </a>
@@ -557,14 +576,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">Make Room for a Different Kind of Living.</h2>
             <p className="text-sm text-warmGray leading-relaxed">From weekend retreats to plots for a future family home, explore possibilities beyond the everyday city address.</p>
             <div className="pt-2">
-              <a href="#/second-homes" className="px-6 py-3 rounded bg-gold-500 text-charcoal-950 font-semibold text-xs uppercase tracking-widest hover:bg-gold-400 transition-colors shadow-gold-glow inline-block">
+              <a href="/second-homes" className="px-6 py-3 rounded bg-gold-500 text-charcoal-950 font-semibold text-xs uppercase tracking-widest hover:bg-gold-400 transition-colors shadow-gold-glow inline-block">
                 Discover Second-Home Opportunities
               </a>
             </div>
           </div>
           <div className="lg:col-span-6">
             <div className="rounded-sm overflow-hidden border border-gold-500/30 shadow-luxury">
-              <img src="/images/project_clubhouse_1785684842599.jpg" alt="Second Home" className="w-full h-80 object-cover" />
+              <picture>
+                <source srcSet="/images/project_clubhouse_1785684842599.webp" type="image/webp" />
+                <img src="/images/project_clubhouse_1785684842599.jpg" alt="Luxury second-home retreat and villa destination near Mumbai — KLOUD REALTY" width={1376} height={768} loading="lazy" decoding="async" className="w-full h-80 object-cover" />
+              </picture>
             </div>
           </div>
         </div>
@@ -587,7 +609,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
           </div>
           <div className="shrink-0 flex flex-col sm:flex-row gap-3 w-full md:w-auto">
             <a
-              href="#/finance-home-loan"
+              href="/finance-home-loan"
               className="px-6 py-3 rounded bg-gold-500 text-charcoal-950 font-bold text-xs uppercase tracking-wider hover:bg-gold-400 transition-colors shadow-gold-glow text-center"
             >
               Explore Home Loan Assistance

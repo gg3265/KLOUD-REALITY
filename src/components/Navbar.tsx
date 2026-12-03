@@ -38,24 +38,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, currentPath 
   const isHome = currentPath === '/' || currentPath === '';
 
   const navLinks = [
-    { label: 'Home', href: '#/' },
+    { label: 'Home', href: '/' },
     { 
       label: 'Buy', 
-      href: '#/buy',
+      href: '/buy',
       hasDropdown: true,
       subItems: [
-        { label: 'All Residential Properties', href: '#/buy' },
-        { label: 'Primary Market / New Launches', href: '#/primary-market' },
-        { label: 'Resale Properties', href: '#/resale' },
+        { label: 'All Residential Properties', href: '/buy' },
+        { label: 'Primary Market / New Launches', href: '/primary-market' },
+        { label: 'Resale Properties', href: '/resale' },
       ]
     },
-    { label: 'Rent', href: '#/rent' },
-    { label: 'Second Homes', href: '#/second-homes' },
-    { label: 'Land', href: '#/land' },
-    { label: 'Redevelopment', href: '#/redevelopment' },
-    { label: 'Finance & Home Loan', href: '#/finance-home-loan' },
-    { label: 'About Us', href: '#/about' },
-    { label: 'Contact', href: '#/contact' },
+    { label: 'Rent', href: '/rent' },
+    { label: 'Second Homes', href: '/second-homes' },
+    { label: 'Land', href: '/land' },
+    { label: 'Redevelopment', href: '/redevelopment' },
+    { label: 'Finance & Home Loan', href: '/finance-home-loan' },
+    { label: 'About Us', href: '/about' },
+    { label: 'Contact', href: '/contact' },
   ];
 
   return (
@@ -71,10 +71,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, currentPath 
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-5 xl:px-8 2xl:px-12 h-full flex items-center justify-between min-w-0">
           
           {/* 1. LEFT SECTION: Logo and Brand Name (Refined, perfectly aligned) */}
-          <a href="#/" className="flex items-center gap-2 xl:gap-2.5 group focus:outline-none shrink-0 min-w-0">
+          <a href="/" className="flex items-center gap-2 xl:gap-2.5 group focus:outline-none shrink-0 min-w-0">
             <img 
               src="/images/logo_badge.png" 
-              alt="KLOUD REALTY Logo" 
+              alt="KLOUD REALTY Logo — Real Estate Consultant in Mumbai"
+              width={64}
+              height={36}
+              decoding="async"
               className="h-8 sm:h-9 xl:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-102 drop-shadow shrink-0" 
             />
             <div className="flex flex-col justify-center">
@@ -100,9 +103,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, currentPath 
             className="hidden lg:flex items-center justify-center gap-1.5 lg:gap-2 xl:gap-3.5 2xl:gap-5 flex-1 px-2 min-w-0 h-full"
           >
             {navLinks.map((link) => {
-              const isLinkActive = link.href === '#/'
+              const isLinkActive = link.href === '/'
                 ? isHome
-                : currentPath === link.href.replace('#', '') || (link.hasDropdown && (currentPath === '/primary-market' || currentPath === '/resale' || currentPath === '/buy'));
+                : currentPath === link.href || (link.hasDropdown && (currentPath === '/primary-market' || currentPath === '/resale' || currentPath === '/buy'));
 
               if (link.hasDropdown) {
                 return (
@@ -138,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, currentPath 
                       }`}
                     >
                       {link.subItems?.map((sub) => {
-                        const isSubActive = currentPath === sub.href.replace('#', '');
+                        const isSubActive = currentPath === sub.href;
                         return (
                           <a
                             key={sub.label}
@@ -227,7 +230,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, currentPath 
             {/* Header in Drawer */}
             <div className="flex items-center justify-between pb-5 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <img src="/images/logo_badge.png" alt="KLOUD REALTY" className="h-7 w-auto object-contain" />
+                <img src="/images/logo_badge.png" alt="KLOUD REALTY Logo" width={50} height={28} loading="lazy" decoding="async" className="h-7 w-auto object-contain" />
                 <div className="flex flex-col">
                   <span className="font-serif font-semibold text-white tracking-wide text-sm leading-none">
                     KLOUD <span className="text-cyanBrand">REALTY</span>
@@ -252,9 +255,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, currentPath 
             {/* Mobile Navigation Links */}
             <div className="py-4 space-y-1">
               {navLinks.map((link) => {
-                const isLinkActive = link.href === '#/'
+                const isLinkActive = link.href === '/'
                   ? isHome
-                  : currentPath === link.href.replace('#', '') || (link.hasDropdown && (currentPath === '/primary-market' || currentPath === '/resale' || currentPath === '/buy'));
+                  : currentPath === link.href || (link.hasDropdown && (currentPath === '/primary-market' || currentPath === '/resale' || currentPath === '/buy'));
 
                 if (link.hasDropdown) {
                   return (
@@ -280,7 +283,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, currentPath 
                       {isMobileBuyOpen && (
                         <div className="pl-4 space-y-1 border-l border-gold-500/20 ml-3 my-1">
                           {link.subItems?.map((sub) => {
-                            const isSubActive = currentPath === sub.href.replace('#', '');
+                            const isSubActive = currentPath === sub.href;
                             return (
                               <a
                                 key={sub.label}

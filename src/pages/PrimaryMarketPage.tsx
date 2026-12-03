@@ -273,6 +273,7 @@ export const PrimaryMarketPage: React.FC<PrimaryMarketPageProps> = ({ onOpenCons
 
         {/* Listings Grid */}
         <div className="mb-14">
+          <h2 className="sr-only">Curated New Residential Projects in Mumbai</h2>
           {filteredProperties.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredProperties.map((p) => (
@@ -314,7 +315,7 @@ export const PrimaryMarketPage: React.FC<PrimaryMarketPageProps> = ({ onOpenCons
         {/* Consultation Callout */}
         <div className="p-8 sm:p-10 rounded bg-charcoal-850 border border-gold-500/30 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
-            <h3 className="font-serif text-2xl font-semibold text-white">Looking for a specific upcoming development?</h3>
+            <h2 className="font-serif text-2xl font-semibold text-white">Looking for a specific upcoming development?</h2>
             <p className="text-xs text-warmGray max-w-xl">
               We track new residential launches across Sewri, Lalbaug, Byculla, Worli, Prabhadevi, Mazgaon, and emerging growth corridors.
             </p>

@@ -436,19 +436,19 @@ export const initialDemoProperties: Property[] = [
         configuration: '3 BHK / 3 BHK + Study',
         carpetArea: 'Generous 3 Bed + Study Layout',
         description: 'Private elevator entrance, separate study retreat, floor-to-ceiling glass balconies overlooking the skyline.',
-        image: '/images/properties/embassy-citadel-interior.png'
+        image: '/images/properties/embassy-citadel-interior.webp'
       },
       {
         configuration: '4 BHK Ultra-Luxury Residence',
         carpetArea: 'Expansive 4 Bed Panoramic Residence',
         description: 'Grand reception living salon, wrap-around sunset deck with Arabian Sea vistas, and private staff quarters.',
-        image: '/images/properties/embassy-citadel-deck.png'
+        image: '/images/properties/embassy-citadel-deck.webp'
       },
       {
         configuration: '5 BHK Grand Palatial Suite',
         carpetArea: 'Palatial 5 Bed Single-Floor Residence',
         description: 'Dual living salons, private dining room, bespoke master wing with his/her wardrobes, and racecourse views.',
-        image: '/images/properties/embassy-citadel-lobby.png'
+        image: '/images/properties/embassy-citadel-lobby.webp'
       },
       {
         configuration: 'Exclusive Triplex Mansion Residence',
@@ -459,9 +459,9 @@ export const initialDemoProperties: Property[] = [
     ],
     images: [
       '/images/properties/embassy-citadel-worli.jpg',
-      '/images/properties/embassy-citadel-deck.png',
-      '/images/properties/embassy-citadel-lobby.png',
-      '/images/properties/embassy-citadel-interior.png'
+      '/images/properties/embassy-citadel-deck.webp',
+      '/images/properties/embassy-citadel-lobby.webp',
+      '/images/properties/embassy-citadel-interior.webp'
     ],
     creativeImage: '/images/properties/embassy-citadel-worli.jpg',
     description: 'Embassy Citadel marks the Embassy Group’s flagship ultra-luxury residential statement in Mumbai. Located on prime Dr. E. Moses Road in Worli, this soaring single-tower marvel encompasses approximately 1 million sq. ft. of RERA carpet area and over 100,000 sq. ft. of ultra-exclusive amenities spread across seven dedicated levels. Offering unobstructed 270-degree panoramas of the Arabian Sea, Mumbai skyline, and the lush Mahalaxmi Racecourse.',

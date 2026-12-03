@@ -29,6 +29,7 @@ export const RentPage: React.FC<RentPageProps> = ({ onOpenConsultation }) => {
         </div>
 
         {/* Results */}
+        <h2 className="sr-only">Luxury Flats and Apartments for Rent in Mumbai</h2>
         {rentalProperties.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {rentalProperties.map((p) => (

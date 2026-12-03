@@ -70,11 +70,17 @@ export const SecondHomesPage: React.FC<SecondHomesPageProps> = ({ onOpenConsulta
               
               {/* Authentic Landscape Photograph */}
               <div className="lg:col-span-6 relative min-h-[300px] sm:min-h-[420px] bg-charcoal-850 overflow-hidden">
-                <img
-                  src={karjatDestinationData.image}
-                  alt="Karjat nature retreat landscape with Sahyadri mountains"
-                  className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700 ease-out"
-                />
+                <picture>
+                  <source srcSet="/images/second-homes/karjat-nature-retreat.webp" type="image/webp" />
+                  <img
+                    src={karjatDestinationData.image}
+                    alt="Karjat second homes and nature retreat landscape near Mumbai with Sahyadri mountains"
+                    width={1376}
+                    height={768}
+                    decoding="async"
+                    className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-transparent to-black/30" />
                 
                 {/* Status Badge */}

@@ -20,7 +20,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenConsultation }) => {
             Property Guidance Built Around Your Needs.
           </h1>
           <p className="text-sm sm:text-base text-warmGray leading-relaxed font-light">
-            KLOUD REALTY is a RERA-registered real estate consultancy headquartered in Mazgaon, Mumbai. We help clients discover, evaluate, buy, sell, rent, and plan property investments across four dedicated service verticals.
+            KLOUD REALTY is a MahaRERA-registered real estate consultant in Mumbai headquartered in Mazgaon. We help clients discover, evaluate, buy, sell, rent, and plan property investments across four dedicated service verticals.
           </p>
         </div>
 
@@ -30,11 +30,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenConsultation }) => {
           {/* LEFT SIDE — PHOTO */}
           <div className="lg:col-span-6 space-y-3">
             <div className="relative rounded-xl overflow-hidden border border-gold-500/30 bg-charcoal-850 shadow-2xl shadow-black/70 group">
-              <img 
-                src="/images/about/abhishek-gupta-consultation.jpg" 
-                alt="Abhishek Gupta, Property Consultant at KLOUD REALTY during client consultation" 
-                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.01]"
-              />
+              <picture>
+                <source srcSet="/images/abhishek-gupta-consultation@2x.webp" type="image/webp" />
+                <img 
+                  src="/images/about/abhishek-gupta-consultation.jpg" 
+                  alt="Abhishek Gupta, Property Consultant at KLOUD REALTY during client consultation in Mumbai" 
+                  width={1024}
+                  height={768}
+                  decoding="async"
+                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.01]"
+                />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/40 via-transparent to-transparent pointer-events-none" />
             </div>
             
@@ -118,7 +124,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenConsultation }) => {
                 <div className="relative rounded overflow-hidden border border-white/10 shadow-subtle">
                   <img 
                     src="/images/business_card.jpg" 
-                    alt="KLOUD REALTY Abhishek Gupta Business Card" 
+                    alt="KLOUD REALTY Abhishek Gupta Business Card — Mazgaon, Mumbai" 
+                    width={925}
+                    height={1555}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto object-contain"
                   />
                 </div>

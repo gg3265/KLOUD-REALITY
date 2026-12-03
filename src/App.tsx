@@ -3,6 +3,9 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { LeadModal } from './components/LeadModal';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { seoService } from './services/seoService';
+import { propertyService } from './services/propertyService';
+import { normalizeRoutePath, navigateToPath } from './utils/navigation';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -23,7 +26,7 @@ import { DisclaimerPage } from './pages/DisclaimerPage';
 import { AdminDashboard } from './pages/AdminDashboard';
 
 export const App: React.FC = () => {
-  const [currentHash, setCurrentHash] = useState(window.location.hash || '#/');
+  const [route, setRoute] = useState<string>(() => normalizeRoutePath());
   
   // Lead Modal Controls
   const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
@@ -43,41 +46,73 @@ export const App: React.FC = () => {
     }
   }, []);
 
-  // 2. Hash router change listener, scroll to top & dynamic metadata
+  // 2. Unified History API + Hash compatibility router & dynamic SEO metadata/schema
   useEffect(() => {
-    const handleHashChange = () => {
-      const newHash = window.location.hash || '#/';
-      setCurrentHash(newHash);
+    const syncRouteAndSeo = () => {
+      // Convert legacy #/... URLs to clean SEO-friendly paths transparently
+      if (window.location.hash && window.location.hash.startsWith('#/')) {
+        const cleanFromHash = normalizeRoutePath();
+        window.history.replaceState({}, '', cleanFromHash);
+      }
+
+      const nextRoute = normalizeRoutePath();
+      setRoute(nextRoute);
       window.scrollTo(0, 0);
 
-      const cleanRoute = newHash.replace(/^#/, '') || '/';
-      if (cleanRoute === '/land') {
-        document.title = 'Land Opportunities in Raigad, Khopoli & Mumbai Growth Corridors | KLOUD REALTY';
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-          metaDesc.setAttribute('content', 'Explore land and plotted-development opportunities around Raigad–Pen, KSC New Town, Khopoli and Pali, plus second-home opportunities in Karjat with KLOUD REALTY.');
-        }
-      } else if (cleanRoute === '/second-homes') {
-        document.title = 'Luxury Second Homes & Retreats in Karjat & Alibaug | KLOUD REALTY';
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-          metaDesc.setAttribute('content', 'Explore second-home opportunities around Karjat and Alibaug, featuring private retreats, weekend homes, and estate land with KLOUD REALTY.');
-        }
-      } else if (cleanRoute === '/finance-home-loan' || cleanRoute === '/home-loan') {
-        document.title = 'Home Loan & Property Financing Assistance | KLOUD REALTY';
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-          metaDesc.setAttribute('content', 'Explore suitable financing options, loan eligibility guidance, and banking coordination with KLOUD REALTY.');
-        }
-      } else {
-        document.title = 'KLOUD REALTY | The Place to Find Your Place | Mazgaon, Mumbai';
+      const activeProp = nextRoute.startsWith('/property/')
+        ? propertyService.getPropertyById(nextRoute.replace('/property/', ''))
+        : undefined;
+      seoService.applySeoForRoute(nextRoute, activeProp);
+    };
+
+    const handleInternalLinkClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest('a') as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const rawHref = anchor.getAttribute('href');
+      if (!rawHref) return;
+
+      // Ignore downloads, external tabs, mailto, tel, PDFs, or same-page fragment anchors (#search-bar)
+      if (
+        anchor.hasAttribute('download') ||
+        anchor.getAttribute('target') === '_blank' ||
+        rawHref.startsWith('mailto:') ||
+        rawHref.startsWith('tel:') ||
+        rawHref.startsWith('/documents/') ||
+        (rawHref.startsWith('#') && !rawHref.startsWith('#/'))
+      ) {
+        return;
+      }
+
+      if (rawHref.startsWith('#/')) {
+        e.preventDefault();
+        navigateToPath(rawHref.slice(1));
+        return;
+      }
+
+      if (rawHref.startsWith('/')) {
+        e.preventDefault();
+        navigateToPath(rawHref);
       }
     };
 
-    window.addEventListener('hashchange', handleHashChange);
-    // Initial run for current route
-    handleHashChange();
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', syncRouteAndSeo);
+    window.addEventListener('hashchange', syncRouteAndSeo);
+    window.addEventListener('kloud:routechange', syncRouteAndSeo);
+    document.addEventListener('click', handleInternalLinkClick);
+
+    syncRouteAndSeo();
+
+    return () => {
+      window.removeEventListener('popstate', syncRouteAndSeo);
+      window.removeEventListener('hashchange', syncRouteAndSeo);
+      window.removeEventListener('kloud:routechange', syncRouteAndSeo);
+      document.removeEventListener('click', handleInternalLinkClick);
+    };
   }, []);
 
   const openConsultation = (vertical?: string, propertyTitle?: string, propertyId?: string, location?: string) => {
@@ -89,11 +124,8 @@ export const App: React.FC = () => {
   };
 
   const navigateTo = (path: string) => {
-    window.location.hash = path;
+    navigateToPath(path);
   };
-
-  // Route matching
-  const route = currentHash.replace(/^#/, '') || '/';
 
   const renderContent = () => {
     if (route === '/' || route === '') {

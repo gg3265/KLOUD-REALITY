@@ -65,9 +65,12 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onEnquire,
       <div className="relative aspect-[16/11] overflow-hidden bg-charcoal-950">
         <img
           src={primaryImage}
-          alt={property.title}
+          alt={`${property.title}${property.developer ? ` by ${property.developer}` : ''} in ${property.locality || property.city || 'Mumbai'}`}
+          width={800}
+          height={550}
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
           loading="lazy"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal-850 via-charcoal-950/20 to-black/40" />
 
@@ -121,18 +124,18 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onEnquire,
         <div>
           {/* Price & Location Header */}
           <div className="flex items-baseline justify-between gap-2 mb-2">
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-gold-300 transition-colors">
+            <p className="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-gold-300 transition-colors">
               {property.priceDisplay}
-            </h3>
+            </p>
             <span className="text-[10.5px] text-warmGray uppercase tracking-widest font-mono">
               {property.locality || property.city}
             </span>
           </div>
 
           {/* Project Title & Subtitle */}
-          <h4 className="font-serif text-lg sm:text-xl font-light text-softWhite mb-1">
+          <h3 className="font-serif text-lg sm:text-xl font-light text-softWhite mb-1">
             {property.title}
-          </h4>
+          </h3>
 
           {property.subheading && (
             <span className="text-[11px] font-mono uppercase tracking-widest text-cyan-400 block mb-1">
@@ -179,7 +182,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onEnquire,
         <div className="pt-3 border-t border-white/10 space-y-2">
           {/* Primary CTA */}
           <a
-            href={`#/property/${property.slug || property.id}`}
+            href={`/property/${property.slug || property.id}`}
             className="w-full py-2.5 px-3 rounded text-center text-xs uppercase tracking-widest font-semibold bg-gold-500 text-charcoal-950 hover:bg-gold-400 transition-all flex items-center justify-center gap-2 shadow-gold-glow"
           >
             <span>{property.ctaPrimaryText || 'Explore Property'}</span>

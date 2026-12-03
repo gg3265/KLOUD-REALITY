@@ -53,7 +53,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
       <div className="min-h-screen bg-charcoal-900 text-softWhite pt-36 pb-20 text-center font-sans">
         <h2 className="font-serif text-3xl font-light mb-4">Property Not Found</h2>
         <p className="text-sm text-warmGray mb-8">The requested property listing could not be found or has been moved.</p>
-        <a href="#/buy" className="px-6 py-2.5 rounded bg-gold-500 text-charcoal-950 text-xs uppercase tracking-widest font-semibold">
+        <a href="/buy" className="px-6 py-2.5 rounded bg-gold-500 text-charcoal-950 text-xs uppercase tracking-widest font-semibold">
           Return to Inventory
         </a>
       </div>
@@ -149,7 +149,11 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
         <div className="absolute inset-0 bg-charcoal-950">
           <img 
             src={property.creativeImage || currentImg} 
-            alt={property.title} 
+            alt={`${property.title}${property.developer ? ` by ${property.developer}` : ''} in ${property.locality || property.city || 'Mumbai'}`}
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center opacity-50 scale-100"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/70 to-charcoal-950/40" />
@@ -160,7 +164,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
         <div className="relative z-10 max-w-7xl mx-auto w-full">
           {/* Breadcrumb & Navigation Link */}
           <div className="flex items-center justify-between pb-6 mb-6 border-b border-white/10">
-            <a href="#/buy" className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-warmGray hover:text-gold-400 transition-colors">
+            <a href="/buy" className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-warmGray hover:text-gold-400 transition-colors">
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Curated Portfolio</span>
             </a>
@@ -405,7 +409,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                             className="aspect-[16/10] rounded overflow-hidden bg-charcoal-950 border border-white/5 cursor-pointer relative group"
                             onClick={() => setLightboxImage(plan.image!)}
                           >
-                            <img src={plan.image} alt={plan.configuration} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            <img src={plan.image} alt={`${property.title} ${plan.configuration} floor plan in ${property.locality || 'Mumbai'}`} width={800} height={500} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                               <span className="text-[11px] text-white uppercase tracking-wider font-semibold bg-black/70 px-2.5 py-1 rounded">Enlarge Plan</span>
                             </div>
@@ -453,7 +457,11 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
               >
                 <img 
                   src={currentImg} 
-                  alt={property.title} 
+                  alt={`${property.title} in ${property.locality || 'Mumbai'} — architectural view`}
+                  width={1200}
+                  height={750}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent" />
@@ -476,7 +484,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                         : 'border-white/10 opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt={`${property.title} gallery ${idx + 1}`} className="w-full h-full object-cover" />
+                    <img src={img} alt={`${property.title} in ${property.locality || 'Mumbai'} gallery view ${idx + 1}`} width={400} height={250} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -871,7 +879,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                   Other Exceptional Mumbai Residences
                 </h3>
               </div>
-              <a href="#/buy" className="text-xs uppercase tracking-wider font-semibold text-gold-400 hover:underline">
+              <a href="/buy" className="text-xs uppercase tracking-wider font-semibold text-gold-400 hover:underline">
                 View All
               </a>
             </div>
@@ -880,7 +888,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
               {relatedProperties.map((relProp) => (
                 <div key={relProp.id} className="p-4 rounded bg-charcoal-850 border border-white/10 hover:border-gold-500/40 transition-colors flex flex-col justify-between">
                   <div className="aspect-[16/10] rounded overflow-hidden mb-3 bg-charcoal-900">
-                    <img src={relProp.creativeImage || relProp.images[0]} alt={relProp.title} className="w-full h-full object-cover" />
+                    <img src={relProp.creativeImage || relProp.images[0]} alt={`${relProp.title} in ${relProp.locality || relProp.city || 'Mumbai'}`} width={640} height={400} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </div>
                   <div>
                     <h4 className="font-serif text-lg font-semibold text-white">{relProp.title}</h4>
@@ -888,7 +896,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                     <span className="text-sm font-semibold text-gold-400">{relProp.priceDisplay}</span>
                   </div>
                   <a
-                    href={`#/property/${relProp.slug || relProp.id}`}
+                    href={`/property/${relProp.slug || relProp.id}`}
                     className="mt-4 py-2 px-3 rounded text-center text-xs font-semibold uppercase tracking-wider border border-white/20 text-softWhite hover:border-gold-500 hover:text-gold-400 transition-colors"
                   >
                     Explore Residence
@@ -918,7 +926,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
             </button>
             <img 
               src={lightboxImage} 
-              alt="Full Resolution Project Creative" 
+              alt={`${property.title} in ${property.locality || 'Mumbai'} — full resolution view`} 
               className="max-w-full max-h-[85vh] object-contain rounded-sm border border-white/10 shadow-2xl"
             />
             <p className="text-xs text-warmGray-200 mt-3 text-center">
