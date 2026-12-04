@@ -63,11 +63,12 @@ export interface Property {
   possessionInternal?: string;
   landParcel?: string;
   disclaimerText?: string;
-  specificEnquiryType?: 'imperial' | 'aranya' | 'raaya' | 'minerva' | 'address-gs' | 'standard';
+  specificEnquiryType?: 'imperial' | 'aranya' | 'raaya' | 'minerva' | 'address-gs' | 'veda-monteza' | 'standard';
   badgeText?: string;
   ctaPrimaryText?: string;
   planningAuthority?: string;
   officialReferenceUrl?: string;
+  mapLink?: string;
   phaseReraBreakdown?: {
     phase: string;
     towerOrWing: string;

@@ -7,6 +7,7 @@ import {
 import { propertyService } from '../services/propertyService';
 import { leadService } from '../services/leadService';
 import { Property, ContactMethod } from '../types';
+import { AlibaugReasonsSection } from '../components/AlibaugReasonsSection';
 
 interface PropertyDetailPageProps {
   propertyId: string;
@@ -15,6 +16,7 @@ interface PropertyDetailPageProps {
 
 export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ propertyId, onOpenConsultation }) => {
   const property = propertyService.getPropertyById(propertyId);
+  const isVedaMonteza = property?.specificEnquiryType === 'veda-monteza';
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   // Lightbox Modal State
@@ -27,6 +29,8 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
   const [selectedConfig, setSelectedConfig] = useState('');
   const [selectedFloorRange, setSelectedFloorRange] = useState('');
   const [budget, setBudget] = useState('');
+  const [purposeOfPurchase, setPurposeOfPurchase] = useState('Lifestyle / Weekend Second Home');
+  const [preferredContactTime, setPreferredContactTime] = useState('Anytime (10 AM – 7 PM)');
   const [method, setMethod] = useState<ContactMethod>('Phone Call');
   const [userMessage, setUserMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -38,6 +42,9 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
     window.scrollTo(0, 0);
     setSubmitSuccess(false);
     setErrorMessage('');
+    setBudget('');
+    setPurposeOfPurchase('Lifestyle / Weekend Second Home');
+    setPreferredContactTime('Anytime (10 AM – 7 PM)');
     if (property) {
       if (property.configurationsAvailable && property.configurationsAvailable.length > 0) {
         setSelectedConfig(property.configurationsAvailable[0]);
@@ -96,32 +103,62 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
     setIsSubmitting(true);
     try {
       const intentNote = isSiteVisit ? 'Site Visit Request' : 'Direct Property Enquiry';
-      const configNote = selectedConfig ? ` | Config: ${selectedConfig}` : '';
+      const configNote = selectedConfig ? ` | ${isVedaMonteza ? 'Plot Category' : 'Config'}: ${selectedConfig}` : '';
       const floorNote = selectedFloorRange ? ` | Floor: ${selectedFloorRange}` : '';
+      const vedaDetailsNote = isVedaMonteza
+        ? `${budget ? ` | Budget: ${budget}` : ''} | Purpose: ${purposeOfPurchase} | Contact Time: ${preferredContactTime} | Section: Second Homes | Category: Second Home / Villa Plot`
+        : '';
       const fullMessage = userMessage 
-        ? `${intentNote}: ${property.title}${configNote}${floorNote} | Note: ${userMessage}`
-        : `${intentNote}: ${property.title}${configNote}${floorNote} in ${property.location}`;
+        ? `${intentNote}: ${property.title}${configNote}${floorNote}${vedaDetailsNote} | Note: ${userMessage}`
+        : `${intentNote}: ${property.title}${configNote}${floorNote}${vedaDetailsNote} in ${property.location}`;
 
       const res = await leadService.createLead({
         fullName: name,
         phone,
         email: email.trim() || 'Not provided',
-        enquirySource: 'Property Details',
-        enquiryButtonSource: isSiteVisit ? 'Schedule Site Visit Form' : 'Property Sidebar Form',
+        enquirySource: isVedaMonteza ? 'Second Homes' : 'Property Details',
+        enquiryButtonSource: isSiteVisit
+          ? 'Schedule Site Visit Form'
+          : isVedaMonteza
+            ? 'Veda Monteza Project Detail'
+            : 'Property Sidebar Form',
         isSiteVisit,
-        serviceVertical: property.category === 'primary' ? 'Primary Market' : (property.category === 'rental' ? 'Rental' : 'Secondary Market'),
+        serviceVertical: isVedaMonteza
+          ? 'Second Homes & Land'
+          : property.category === 'primary'
+            ? 'Primary Market'
+            : property.category === 'rental'
+              ? 'Rental'
+              : 'Secondary Market',
         propertyId: property.id,
-        propertyTitle: property.title,
+        propertyTitle: isVedaMonteza ? 'Veda Monteza — The Privileged 42' : property.title,
         developerName: property.developer,
         projectSlug: property.slug,
         pageUrl: typeof window !== 'undefined' ? window.location.href : undefined,
         selectedConfig: selectedConfig || undefined,
         selectedFloorRange: selectedFloorRange || undefined,
-        propertyRequirement: isSiteVisit ? 'Schedule a Site Visit' : 'Buy a New Property (Primary Market)',
+        propertyRequirement: isSiteVisit
+          ? 'Schedule a Site Visit'
+          : isVedaMonteza
+            ? 'Second Home / Villa Plot'
+            : 'Buy a New Property (Primary Market)',
         preferredLocation: property.location,
         budgetRange: budget || property.priceDisplay,
         preferredContactMethod: method,
-        message: fullMessage
+        preferredCallbackTime: isVedaMonteza ? preferredContactTime : undefined,
+        message: fullMessage,
+        ...(isVedaMonteza
+          ? {
+              customFields: {
+                section: 'Second Homes',
+                enquiryCategory: 'Second Home / Villa Plot',
+                sourcePage: 'Veda Monteza Project Detail',
+                plotCategory: selectedConfig,
+                purposeOfPurchase,
+                preferredContactTime,
+              },
+            }
+          : {}),
       });
 
       if (res.success) {
@@ -164,9 +201,26 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
         <div className="relative z-10 max-w-7xl mx-auto w-full">
           {/* Breadcrumb & Navigation Link */}
           <div className="flex items-center justify-between pb-6 mb-6 border-b border-white/10">
-            <a href="/buy" className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-warmGray hover:text-gold-400 transition-colors">
+            <a
+              href={
+                property.category === 'second-home'
+                  ? '/second-homes'
+                  : property.category === 'rental'
+                    ? '/rent'
+                    : property.category === 'resale'
+                      ? '/resale'
+                      : property.category === 'land'
+                        ? '/land'
+                        : '/buy'
+              }
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-warmGray hover:text-gold-400 transition-colors"
+            >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Curated Portfolio</span>
+              <span>
+                {property.category === 'second-home'
+                  ? 'Back to Second Homes'
+                  : 'Back to Curated Portfolio'}
+              </span>
             </a>
 
             <div className="flex items-center gap-2">
@@ -189,11 +243,17 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
               </span>
             )}
             <span className="px-3 py-1 rounded-sm text-xs uppercase tracking-wider font-semibold bg-charcoal-900/90 text-gold-400 border border-gold-500/30 backdrop-blur-md">
-              {property.category === 'primary' ? 'Landmark Development' : property.category.toUpperCase()}
+              {property.category === 'primary'
+                ? 'Landmark Development'
+                : property.category === 'second-home'
+                  ? 'Second Homes · Branded Villa Plots'
+                  : property.category.toUpperCase()}
             </span>
-            <span className="px-3 py-1 rounded-sm text-xs font-mono text-warmGray bg-charcoal-950/80 border border-white/10 backdrop-blur-md">
-              MahaRERA: {property.reraNumber}
-            </span>
+            {property.reraNumber && (
+              <span className="px-3 py-1 rounded-sm text-xs font-mono text-warmGray bg-charcoal-950/80 border border-white/10 backdrop-blur-md">
+                MahaRERA: {property.reraNumber}
+              </span>
+            )}
           </div>
 
           {/* Project Title & Headline */}
@@ -205,18 +265,43 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
             {property.subheading || property.mainHeadline || property.tagline}
           </p>
 
-          <div className="flex items-center gap-2 text-sm text-warmGray-100/90 mb-8 font-sans">
-            <MapPin className="w-4 h-4 text-gold-400 shrink-0" />
-            <span>{property.location}</span>
+          <div className="flex flex-wrap items-center gap-4 text-sm text-warmGray-100/90 mb-8 font-sans">
+            <div className="flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-gold-400 shrink-0" />
+              <span>{property.location}</span>
+            </div>
+            {property.mapLink && (
+              <a
+                href={property.mapLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-charcoal-900/80 border border-gold-500/30 text-xs font-medium text-gold-300 hover:text-gold-200 hover:border-gold-400 transition-colors"
+              >
+                <span>Explore Location</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
           </div>
 
           {/* Primary & Secondary Hero CTAs */}
           <div className="flex flex-wrap items-center gap-4">
             <button
-              onClick={() => onOpenConsultation('Primary Market', property.title, property.id)}
+              onClick={() =>
+                onOpenConsultation(
+                  isVedaMonteza ? 'Second Homes & Land' : 'Primary Market',
+                  property.title,
+                  property.id
+                )
+              }
               className="px-7 py-3.5 rounded bg-gold-500 text-charcoal-950 font-semibold text-xs uppercase tracking-widest hover:bg-gold-400 transition-all shadow-gold-glow flex items-center gap-2"
             >
-              <span>{property.priceRevisionNote ? 'Enquire for Current Pricing' : 'Enquire Now'}</span>
+              <span>
+                {isVedaMonteza
+                  ? 'Enquire for Latest Pricing & Availability'
+                  : property.priceRevisionNote
+                    ? 'Enquire for Current Pricing'
+                    : 'Enquire Now'}
+              </span>
             </button>
 
             <button
@@ -399,8 +484,17 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                 <div className="pt-5 border-t border-white/10 space-y-4">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold-400">
                     <Layers className="w-4 h-4" />
-                    <span>Bespoke Residence Plans & Dimensions</span>
+                    <span>
+                      {isVedaMonteza
+                        ? 'Plot Categories & Proposed Villa Design Concepts (Not Completed Villas)'
+                        : 'Bespoke Residence Plans & Dimensions'}
+                    </span>
                   </div>
+                  {isVedaMonteza && (
+                    <p className="text-xs text-warmGray leading-relaxed">
+                      These categories denote plot configurations and proposed European-inspired architectural villa concepts, not pre-built or completed villas. Contact KLOUD REALTY for the latest pricing, plot availability and booking information.
+                    </p>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {property.floorPlanDetails.map((plan, idx) => (
                       <div key={idx} className="p-4 rounded bg-charcoal-900 border border-white/10 hover:border-gold-500/40 transition-colors flex flex-col justify-between space-y-3">
@@ -409,9 +503,23 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                             className="aspect-[16/10] rounded overflow-hidden bg-charcoal-950 border border-white/5 cursor-pointer relative group"
                             onClick={() => setLightboxImage(plan.image!)}
                           >
-                            <img src={plan.image} alt={`${property.title} ${plan.configuration} floor plan in ${property.locality || 'Mumbai'}`} width={800} height={500} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            <img
+                              src={plan.image}
+                              alt={
+                                isVedaMonteza
+                                  ? `${property.title} ${plan.configuration} proposed villa concept in Alibaug`
+                                  : `${property.title} ${plan.configuration} floor plan in ${property.locality || 'Mumbai'}`
+                              }
+                              width={800}
+                              height={500}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
                             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                              <span className="text-[11px] text-white uppercase tracking-wider font-semibold bg-black/70 px-2.5 py-1 rounded">Enlarge Plan</span>
+                              <span className="text-[11px] text-white uppercase tracking-wider font-semibold bg-black/70 px-2.5 py-1 rounded">
+                                {isVedaMonteza ? 'Enlarge Concept' : 'Enlarge Plan'}
+                              </span>
                             </div>
                           </div>
                         )}
@@ -426,10 +534,16 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                         </div>
                         <button
                           type="button"
-                          onClick={() => onOpenConsultation('Primary Market', `${property.title} - ${plan.configuration}`, property.id)}
+                          onClick={() =>
+                            onOpenConsultation(
+                              isVedaMonteza ? 'Second Homes & Land' : 'Primary Market',
+                              `${property.title} - ${plan.configuration}`,
+                              property.id
+                            )
+                          }
                           className="w-full py-2 rounded text-center text-[10.5px] uppercase tracking-wider font-semibold border border-gold-500/30 text-gold-400 hover:bg-gold-500/10 transition-colors cursor-pointer"
                         >
-                          Request Detailed Floor Plan
+                          {isVedaMonteza ? 'Enquire About Plot Category' : 'Request Detailed Floor Plan'}
                         </button>
                       </div>
                     ))}
@@ -490,16 +604,26 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
               </div>
             </section>
 
+            {/* WHY CONSIDER ALIBAUG FOR YOUR SECOND HOME? (Veda Monteza) */}
+            {isVedaMonteza && <AlibaugReasonsSection compact />}
+
             {/* SECTION E2: CURATED LIFESTYLE AMENITIES */}
             {property.amenities && property.amenities.length > 0 && (
               <section className="bg-charcoal-850 p-6 sm:p-8 rounded-sm border border-white/10 space-y-6">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold-400">
                   <Sparkles className="w-4 h-4" />
-                  <span>World-Class Lifestyle & Wellness</span>
+                  <span>{isVedaMonteza ? 'Curated Lifestyle Planning' : 'World-Class Lifestyle & Wellness'}</span>
                 </div>
-                <h3 className="font-serif text-2xl font-light text-white">
-                  Signature Project Amenities
-                </h3>
+                <div className="space-y-2">
+                  <h3 className="font-serif text-2xl font-light text-white">
+                    {isVedaMonteza ? '25 Lifestyle Amenities' : 'Signature Project Amenities'}
+                  </h3>
+                  {isVedaMonteza && (
+                    <p className="text-xs sm:text-sm text-warmGray leading-relaxed">
+                      The development is planned with 25 lifestyle amenities across clubhouse leisure, wellness, recreation, and family spaces, including these verified highlights:
+                    </p>
+                  )}
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                   {property.amenities.map((amenity, idx) => (
                     <div key={idx} className="p-3.5 rounded bg-charcoal-900 border border-white/5 flex items-center gap-2.5 hover:border-gold-500/20 transition-colors">
@@ -513,11 +637,27 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
 
             {/* SECTION F: LOCATION & CONNECTIVITY */}
             <section className="bg-charcoal-850 p-6 sm:p-8 rounded-sm border border-white/10 space-y-6">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold-400">
-                <Compass className="w-4 h-4" />
-                <span>Prime Connectivity & Neighborhood</span>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold-400 mb-2">
+                    <Compass className="w-4 h-4" />
+                    <span>Prime Connectivity & Neighborhood</span>
+                  </div>
+                  <h3 className="font-serif text-2xl font-light text-white">{property.location}</h3>
+                </div>
+                {property.mapLink && (
+                  <a
+                    href={property.mapLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-charcoal-900 border border-gold-500/30 text-xs font-semibold uppercase tracking-wider text-gold-300 hover:bg-gold-500/10 transition-colors"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-gold-400" />
+                    <span>Explore Location</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
               </div>
-              <h3 className="font-serif text-2xl font-light text-white">{property.location}</h3>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {property.nearby.map((place, idx) => (
@@ -567,7 +707,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                     Project registered under MahaRERA as <strong className="text-white font-mono">{property.reraNumber}</strong>. 
                     Detailed plans, approvals, and quarterly progress disclosures are available for public verification on the official MahaRERA website:
                   </p>
-                  <div>
+                  <div className="flex flex-wrap items-center gap-4">
                     <a
                       href={property.reraRegistrationLink || 'https://maharera.maharashtra.gov.in/'}
                       target="_blank"
@@ -577,6 +717,17 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                       <span>Verify on official MahaRERA Portal</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
+                    {property.officialReferenceUrl && (
+                      <a
+                        href={property.officialReferenceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs text-gold-400 hover:text-gold-300 underline font-mono font-medium"
+                      >
+                        <span>Official Developer Project Page</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
                   </div>
 
                   {/* Phase-Wise & Wing-Wise Registration Table */}
@@ -671,10 +822,14 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                     ? 'Find Your Home at Piramal Aranya'
                     : property.specificEnquiryType === 'minerva'
                     ? 'Discover The Minerva'
+                    : isVedaMonteza
+                    ? 'Enquire About Veda Monteza'
                     : `Enquire About ${property.title}`}
                 </h3>
                 <p className="text-xs text-warmGray leading-relaxed mt-2">
-                  Connect with Abhishek Gupta & our senior advisory desk for confirmed availability, floor plans, and a private site visit.
+                  {isVedaMonteza
+                    ? 'Contact KLOUD REALTY for the latest pricing, plot availability and booking information in Alibaug.'
+                    : 'Connect with Abhishek Gupta & our senior advisory desk for confirmed availability, floor plans, and a private site visit.'}
                 </p>
               </div>
 
@@ -716,7 +871,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
 
                   <div>
                     <label className="block text-[11px] uppercase tracking-wider text-warmGray mb-1">
-                      Phone Number *
+                      Mobile Number *
                     </label>
                     <input
                       type="tel"
@@ -730,7 +885,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
 
                   <div>
                     <label className="block text-[11px] uppercase tracking-wider text-warmGray mb-1">
-                      Email Address (Optional)
+                      Email Address {isVedaMonteza ? '' : '(Optional)'}
                     </label>
                     <input
                       type="email"
@@ -741,11 +896,26 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                     />
                   </div>
 
+                  {isVedaMonteza && (
+                    <div>
+                      <label className="block text-[11px] uppercase tracking-wider text-warmGray mb-1">
+                        Preferred Budget
+                      </label>
+                      <input
+                        type="text"
+                        value={budget}
+                        onChange={(e) => setBudget(e.target.value)}
+                        placeholder="e.g. ₹1.75 Cr – ₹2.50 Cr / Open to Advisory"
+                        className="w-full px-3.5 py-2.5 rounded bg-charcoal-900 border border-white/10 text-xs text-white placeholder-warmGray/50 focus:border-gold-500 focus:outline-none"
+                      />
+                    </div>
+                  )}
+
                   {/* Preferred Configuration Selector */}
                   {property.configurationsAvailable && (
                     <div>
                       <label className="block text-[11px] uppercase tracking-wider text-warmGray mb-1">
-                        Preferred Configuration
+                        {isVedaMonteza ? 'Plot Category of Interest' : 'Preferred Configuration'}
                       </label>
                       <select
                         value={selectedConfig}
@@ -757,6 +927,43 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                         ))}
                       </select>
                     </div>
+                  )}
+
+                  {isVedaMonteza && (
+                    <>
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-wider text-warmGray mb-1">
+                          Purpose of Purchase
+                        </label>
+                        <select
+                          value={purposeOfPurchase}
+                          onChange={(e) => setPurposeOfPurchase(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded bg-charcoal-900 border border-white/10 text-xs text-white focus:border-gold-500 focus:outline-none"
+                        >
+                          <option value="Lifestyle / Weekend Second Home">Lifestyle / Weekend Second Home</option>
+                          <option value="Holiday Villa Plot Development">Holiday Villa Plot Development</option>
+                          <option value="Long-Term Land Investment">Long-Term Land Investment</option>
+                          <option value="Family Retreat & Legacy Asset">Family Retreat & Legacy Asset</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-wider text-warmGray mb-1">
+                          Preferred Contact Time
+                        </label>
+                        <select
+                          value={preferredContactTime}
+                          onChange={(e) => setPreferredContactTime(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded bg-charcoal-900 border border-white/10 text-xs text-white focus:border-gold-500 focus:outline-none"
+                        >
+                          <option value="Anytime (10 AM – 7 PM)">Anytime (10 AM – 7 PM)</option>
+                          <option value="Morning (10 AM – 1 PM)">Morning (10 AM – 1 PM)</option>
+                          <option value="Afternoon (1 PM – 4 PM)">Afternoon (1 PM – 4 PM)</option>
+                          <option value="Evening (4 PM – 7 PM)">Evening (4 PM – 7 PM)</option>
+                          <option value="Weekend Site Visit Discussion">Weekend Site Visit Discussion</option>
+                        </select>
+                      </div>
+                    </>
                   )}
 
                   {/* Imperial Tower 3 Floor Range Selector */}
@@ -802,13 +1009,17 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
 
                   <div>
                     <label className="block text-[11px] uppercase tracking-wider text-warmGray mb-1">
-                      Specific Requirements / Notes
+                      {isVedaMonteza ? 'Additional Requirements' : 'Specific Requirements / Notes'}
                     </label>
                     <textarea
                       rows={2}
                       value={userMessage}
                       onChange={(e) => setUserMessage(e.target.value)}
-                      placeholder="e.g. Interested in sea-facing orientation or weekend site visit."
+                      placeholder={
+                        isVedaMonteza
+                          ? 'e.g. Plot orientation preference or Mandwa jetty site-visit timing.'
+                          : 'e.g. Interested in sea-facing orientation or weekend site visit.'
+                      }
                       className="w-full px-3.5 py-2 rounded bg-charcoal-900 border border-white/10 text-xs text-white placeholder-warmGray/50 focus:border-gold-500 focus:outline-none resize-none"
                     />
                   </div>

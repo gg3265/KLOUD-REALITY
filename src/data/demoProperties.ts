@@ -1462,5 +1462,99 @@ export const initialDemoProperties: Property[] = [
     ctaPrimaryText: 'EXPLORE SECOND HOMES',
     planningAuthority: 'Karjat Planning Authority / Raigad Collectorate',
     disclaimerText: 'Not every plot in Karjat is suitable for immediate residential construction. Land classification, actual all-weather road access, and legal title must be verified on an individual basis before purchasing.'
+  },
+
+  // 15. VEDA MONTEZA — THE PRIVILEGED 42 (ALIBAUG)
+  {
+    id: 'prop-veda-monteza',
+    slug: 'veda-monteza-alibaug',
+    title: 'Veda Monteza',
+    developer: 'Veda Lifespace Limited',
+    subheading: 'THE PRIVILEGED 42',
+    mainHeadline: '42 Branded Villa Plots in Alibaug with 25 Lifestyle Amenities.',
+    tagline: 'An exclusive gated community of 42 branded villa plots across approximately 4 acres in Alibaug, featuring European-inspired proposed villa concepts and 25 lifestyle amenities.',
+    category: 'second-home',
+    propertyType: 'Plot',
+    price: 0,
+    priceDisplay: 'Price on Request',
+    isPriceIndicative: false,
+    priceRevisionNote: 'Contact KLOUD REALTY for the latest pricing, plot availability and booking information.',
+    location: 'Alibaug',
+    locality: 'Alibaug',
+    city: 'Alibaug',
+    plotArea: '42 Branded Villa Plots • Approx. 4 Acres',
+    landParcel: 'Approx. 4 Acres • 42 Branded Villa Plots',
+    configurationsAvailable: [
+      'Villa Classic: 1,500–1,800 sq. ft. (Plot Category)',
+      'Villa Royale: 1,900–2,300 sq. ft. (Plot Category)',
+      'Villa Grande: 2,300–5,000 sq. ft. (Plot Category)'
+    ],
+    floorPlanDetails: [
+      {
+        configuration: 'Villa Classic (Plot Category)',
+        carpetArea: '1,500–1,800 sq. ft. Plot',
+        description: 'Branded villa plot category accompanied by proposed European-inspired villa design concepts (not completed villas).',
+        image: '/images/properties/veda-monteza-villa-classic.jpg'
+      },
+      {
+        configuration: 'Villa Royale (Plot Category)',
+        carpetArea: '1,900–2,300 sq. ft. Plot',
+        description: 'Mid-tier branded villa plot category accompanied by proposed European-inspired villa design concepts (not completed villas).',
+        image: '/images/properties/veda-monteza-villa-royale.jpg'
+      },
+      {
+        configuration: 'Villa Grande (Plot Category)',
+        carpetArea: '2,300–5,000 sq. ft. Plot',
+        description: 'Expansive estate plot category accompanied by proposed European-inspired villa design concepts (not completed villas).',
+        image: '/images/properties/veda-monteza-villa-grande.jpg'
+      }
+    ],
+    images: [
+      '/images/properties/veda-monteza-plots.jpg',
+      '/images/properties/veda-monteza-clubhouse.jpg',
+      '/images/properties/veda-monteza-villa-classic.jpg',
+      '/images/properties/veda-monteza-villa-royale.jpg',
+      '/images/properties/veda-monteza-villa-grande.jpg',
+      '/images/properties/veda-monteza-pool.jpg',
+      '/images/properties/veda-monteza-minigolf.jpg'
+    ],
+    creativeImage: '/images/properties/veda-monteza-plots.jpg',
+    description: 'Veda Monteza – The Privileged 42 is an exclusive residential development by Veda Lifespace Limited in Alibaug, Maharashtra. Spread across approximately 4 acres as stated by the developer, the gated community comprises 42 branded villa plots across Villa Classic, Villa Royale, and Villa Grande categories, alongside proposed European-inspired villa design concepts and 25 curated lifestyle amenities.',
+    features: [
+      '42 branded villa plots across approximately 4 acres in Alibaug',
+      '25 lifestyle amenities including clubhouse, pool with cabana & mini golf',
+      'Three plot categories: Villa Classic, Villa Royale, and Villa Grande',
+      'Proposed European-inspired villa design concepts for personalised builds'
+    ],
+    amenities: [
+      'Swimming Pool with Cabana',
+      'Mini Golf',
+      'Café',
+      'Gymnasium',
+      'Indoor Games',
+      'Library',
+      'Coworking',
+      'Pet Area',
+      'Senior Citizens\' Area',
+      'Spa'
+    ],
+    nearby: [
+      { label: 'Mandwa Jetty (Developer Estimate)', distance: 'Approx. 22 mins (subject to traffic & travel conditions)' }
+    ],
+    possession: 'Branded Villa Plots (Check Latest Schedule)',
+    constructionStatus: 'Newly Launched',
+    reraNumber: 'PP1270002602275',
+    reraRegistrationLink: 'https://maharera.maharashtra.gov.in/',
+    officialReferenceUrl: 'https://www.vedalifespaces.in/vedamonteza/',
+    mapLink: 'https://maps.app.goo.gl/UVCjr5Ec6m4bZUhZ8?g_st=ac',
+    isFeatured: true,
+    isDemoData: false,
+    verificationStatus: 'Developer Verified',
+    published: true,
+    createdAt: '2026-12-04T10:00:00Z',
+    specificEnquiryType: 'veda-monteza',
+    badgeText: 'The Privileged 42',
+    ctaPrimaryText: 'Explore Project',
+    disclaimerText: 'Contact KLOUD REALTY for the latest pricing, plot availability and booking information. Visuals shown include architectural concepts and artistic impressions published by Veda Lifespace Limited. Villa Classic, Villa Royale, and Villa Grande represent plot categories and proposed villa design concepts, not completed villas.'
   }
 ];

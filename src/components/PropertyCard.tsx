@@ -143,9 +143,21 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onEnquire,
             </span>
           )}
 
-          <div className="flex items-center gap-1.5 text-xs text-gold-400/90 mb-3">
-            <MapPin className="w-3.5 h-3.5 text-gold-400 shrink-0" />
-            <span className="truncate">{property.location}</span>
+          <div className="flex items-center justify-between gap-2 text-xs text-gold-400/90 mb-3">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <MapPin className="w-3.5 h-3.5 text-gold-400 shrink-0" />
+              <span className="truncate">{property.location}</span>
+            </div>
+            {property.mapLink && (
+              <a
+                href={property.mapLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[10.5px] uppercase tracking-wider font-semibold text-cyanBrand hover:text-cyanBrand-light underline underline-offset-2 shrink-0"
+              >
+                Explore Location
+              </a>
+            )}
           </div>
 
           <p className="text-xs text-warmGray leading-relaxed line-clamp-2 font-sans mb-3.5">

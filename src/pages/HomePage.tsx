@@ -33,6 +33,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
     'prop-hubtown-25-south'
   ].includes(p.id));
 
+  const vedaMonteza = allProperties.find(p => p.id === 'prop-veda-monteza');
+
   const handleHeroSearch = (params: {
     intent: string;
     propertyType: string;
@@ -574,20 +576,33 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation, onNaviga
           <div className="lg:col-span-6 space-y-6">
             <span className="text-xs font-semibold uppercase tracking-widest text-gold-400 block">BEYOND THE CITY GRID</span>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">Make Room for a Different Kind of Living.</h2>
-            <p className="text-sm text-warmGray leading-relaxed">From weekend retreats to plots for a future family home, explore possibilities beyond the everyday city address.</p>
-            <div className="pt-2">
+            <p className="text-sm text-warmGray leading-relaxed">From weekend retreats in Alibaug and Karjat to branded villa plots for a future family home, explore curated second-home possibilities beyond the everyday city address.</p>
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <a href="/second-homes" className="px-6 py-3 rounded bg-gold-500 text-charcoal-950 font-semibold text-xs uppercase tracking-widest hover:bg-gold-400 transition-colors shadow-gold-glow inline-block">
                 Discover Second-Home Opportunities
               </a>
             </div>
           </div>
           <div className="lg:col-span-6">
-            <div className="rounded-sm overflow-hidden border border-gold-500/30 shadow-luxury">
-              <picture>
-                <source srcSet="/images/project_clubhouse_1785684842599.webp" type="image/webp" />
-                <img src="/images/project_clubhouse_1785684842599.jpg" alt="Luxury second-home retreat and villa destination near Mumbai — KLOUD REALTY" width={1376} height={768} loading="lazy" decoding="async" className="w-full h-80 object-cover" />
-              </picture>
-            </div>
+            {vedaMonteza ? (
+              <div className="max-w-md mx-auto lg:ml-auto lg:mr-0">
+                <span className="text-[10.5px] font-mono uppercase tracking-widest text-gold-400 block mb-2.5">
+                  Featured Second Home • Alibaug
+                </span>
+                <PropertyCard
+                  property={vedaMonteza}
+                  onEnquire={handleCardEnquiry}
+                  onScheduleVisit={handleCardScheduleVisit}
+                />
+              </div>
+            ) : (
+              <div className="rounded-sm overflow-hidden border border-gold-500/30 shadow-luxury">
+                <picture>
+                  <source srcSet="/images/project_clubhouse_1785684842599.webp" type="image/webp" />
+                  <img src="/images/project_clubhouse_1785684842599.jpg" alt="Luxury second-home retreat and villa destination near Mumbai — KLOUD REALTY" width={1376} height={768} loading="lazy" decoding="async" className="w-full h-80 object-cover" />
+                </picture>
+              </div>
+            )}
           </div>
         </div>
       </section>

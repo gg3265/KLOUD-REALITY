@@ -238,17 +238,23 @@ function buildPropertySeo(property: Property): PageSeoConfig {
   const reraText = property.reraNumber ? ` MahaRERA: ${property.reraNumber}.` : '';
   const configText = property.carpetArea || property.plotArea || property.propertyType;
 
+  const isVedaMonteza = slug === 'veda-monteza-alibaug';
+
   // Craft clean ~50-60 char title with project name + location
-  let title = `${property.title}, ${locality} | KLOUD REALTY`;
-  if (title.length > 62) {
+  let title = isVedaMonteza
+    ? 'Veda Monteza – The Privileged 42 | Second Homes in Alibaug | KLOUD REALTY'
+    : `${property.title}, ${locality} | KLOUD REALTY`;
+  if (!isVedaMonteza && title.length > 62) {
     title = `${property.title} | ${locality} | KLOUD REALTY`;
   }
-  if (title.length > 64) {
+  if (!isVedaMonteza && title.length > 64) {
     title = `${property.title} | KLOUD REALTY`;
   }
 
-  const rawDesc = `Explore ${property.title}${developerText} in ${property.location}. ${configText}.${reraText} Guided advisory & site visits with KLOUD REALTY Mumbai.`;
-  const description = truncateDescription(rawDesc, 158);
+  const rawDesc = isVedaMonteza
+    ? 'Explore Veda Monteza – The Privileged 42, an exclusive development of 42 branded villa plots with 25 lifestyle amenities in Alibaug. Enquire with KLOUD REALTY.'
+    : `Explore ${property.title}${developerText} in ${property.location}. ${configText}.${reraText} Guided advisory & site visits with KLOUD REALTY Mumbai.`;
+  const description = isVedaMonteza ? rawDesc : truncateDescription(rawDesc, 158);
 
   const rawImg = property.creativeImage || property.images[0] || '/images/hero_architecture_1785684802035.jpg';
   const ogImage = rawImg.startsWith('http') ? rawImg : `${CANONICAL_DOMAIN}${rawImg}`;
