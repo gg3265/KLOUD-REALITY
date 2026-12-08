@@ -18,6 +18,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { PropertyCard } from '../components/PropertyCard';
+import { MumbaiReimaginedSection } from '../components/MumbaiReimaginedSection';
 import { propertyService } from '../services/propertyService';
 import { leadService } from '../services/leadService';
 import { landOpportunities } from '../data/landOpportunities';
@@ -405,6 +406,11 @@ export const LandPage: React.FC<LandPageProps> = ({ onOpenConsultation }) => {
           </div>
         </section>
       )}
+
+      {/* =========================================================================
+          MUMBAI REIMAGINED — EDITORIAL CONFERENCE & PRESS FEATURE
+          ========================================================================= */}
+      <MumbaiReimaginedSection onOpenConsultation={onOpenConsultation} />
 
       {/* =========================================================================
           FIND THE RIGHT LAND FOR YOUR VISION (INTERACTIVE ENQUIRY SECTION)

@@ -94,11 +94,11 @@ const STATIC_PAGE_SEO: Record<string, PageSeoConfig> = {
     ]
   },
   '/land': {
-    title: 'Land & Plots Near Mumbai & Raigad | KLOUD REALTY',
+    title: 'Land Development Insights | Mumbai Reimagined | KLOUD REALTY',
     description:
-      'Explore strategic land investments and residential villa plots across Raigad-Pen, KSC New Town, Khopoli, Pali & Lonavala with KLOUD REALTY.',
+      'Explore strategic land development opportunities across Raigad-Pen, KSC New Town (Mumbai 3.0), Mumbai 4.0 corridors, Pali, Khopoli & Mumbai Reimagined industry insights with KLOUD REALTY.',
     keywords:
-      'Real Estate Investment Opportunities Mumbai, Property Investment in Mumbai, Raigad Pen Growth Centre, KSC New Town, Land and Plots Near Mumbai',
+      'Land Development Insights, Mumbai Reimagined, Real Estate Investment Opportunities Mumbai, Mumbai 3.0, Mumbai 4.0, Raigad Pen Growth Centre, KSC New Town, Land and Plots Near Mumbai',
     canonicalPath: '/land',
     ogImage: `${CANONICAL_DOMAIN}/images/land/land-hero-corridor.jpg`,
     ogImageAlt: 'Strategic Land and Plots Across Mumbai Growth Corridors — KLOUD REALTY',
