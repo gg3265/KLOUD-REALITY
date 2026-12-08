@@ -143,7 +143,7 @@ export const App: React.FC = () => {
     if (route === '/resale') {
       return <ResalePage onOpenConsultation={openConsultation} />;
     }
-    if (route === '/second-homes') {
+    if (route === '/second-homes' || route === '/second-home') {
       return <SecondHomesPage onOpenConsultation={openConsultation} />;
     }
     if (route === '/land') {

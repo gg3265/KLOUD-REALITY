@@ -9,13 +9,13 @@ export function normalizeRoutePath(rawPath?: string): string {
   // If a legacy hash route is present (e.g. #/buy or #/property/slug), normalize to clean path
   const hash = window.location.hash;
   if (hash && hash.startsWith('#/')) {
-    const cleanFromHash = hash.slice(1) || '/';
+    const cleanFromHash = (hash.slice(1) || '/').toLowerCase();
     return cleanFromHash.length > 1 && cleanFromHash.endsWith('/')
       ? cleanFromHash.slice(0, -1)
       : cleanFromHash;
   }
 
-  const pathname = rawPath ?? window.location.pathname;
+  const pathname = (rawPath ?? window.location.pathname).toLowerCase();
   if (!pathname || pathname === '/') return '/';
   return pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 }

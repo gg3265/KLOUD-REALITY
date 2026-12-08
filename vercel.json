@@ -1,11 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     {
       "source": "/home-loan",
       "destination": "/finance-home-loan",
+      "permanent": true
+    },
+    {
+      "source": "/second-home",
+      "destination": "/second-homes",
       "permanent": true
     }
   ],
